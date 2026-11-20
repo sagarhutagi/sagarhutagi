@@ -1,6 +1,6 @@
 # 👋 Hi, I'm Sagar Hutagi  
 
-📍 Bangalore, India | 📧 sagarmh6364@gmail.com | 🌐 [Portfolio](https://sagarhutagi.vercel.app/) | [LinkedIn](https://linkedin.com/in/sagarhutagi)
+📍 Bangalore, India | 📧 sagarmh6364@gmail.com | 🌐 [Portfolio](https://sagarhutagi.tech/) | [LinkedIn](https://linkedin.com/in/sagarhutagi)
 
 
 ## 💻 Technical Skills
@@ -11,9 +11,9 @@
 
 
 ## 🎓 Education
-- **B.Tech CSE (AI & ML)** – PES University, Ring Road, Bangalore *(Ongoing)*  
-- **12th Grade (CBSE)** – JNV North Canara, Karnataka – *90%*  
-- **10th Grade (CBSE)** – JNV North Canara, Karnataka – *85%*  
+- **B.Tech CSE (AI & ML)** – PES University, Ring Road, Bangalore *(Present)*  
+- **12th Grade (CBSE)** – JNV North Canara, Karnataka
+- **10th Grade (CBSE)** – JNV North Canara, Karnataka
 
 
 ## 📫 Contact Me
