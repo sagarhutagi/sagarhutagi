@@ -1,6 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Hi, I&#x27;m Sagar. CS (AI &amp; ML) undergrad at PES University. I build full-stack &amp; creative tech.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Hi, I&#x27;m Sagar. CS (AI &amp; ML) undergrad at PES University. I build full-stack, systems &amp; creative tech.">
 <style>
 /*FONTS*/
+:root{
+  --bg:#0e0e11;--dot:#1e1e25;--bd:#26262d;--bd2:#2c2c34;--tile:#15151a;--term:#121217;
+  --fg:#f1f1ec;--sub:#b9b9c0;--mut:#9d9da5;--dim:#7f7f88;
+  --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+  --bar:#2e2e36;--track:#1d1d23;
+  --c0:#17171c;--c0t:#3a3a42;--c1:#3a380f;--c1t:#d8d39a;--c2:#6e6a12;--c2t:#f1f1ec;--c3:#b8b20c;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#fafaf7;--dot:#e5e5df;--bd:#d8d8d0;--bd2:#c8c8bf;--tile:#f0f0ea;--term:#ffffff;
+    --fg:#111114;--sub:#45454d;--mut:#5c5c66;--dim:#767680;
+    --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+    --bar:#d6d6ce;--track:#e4e4dc;
+    --c0:#ecece5;--c0t:#9a9aa2;--c1:#f5f0a6;--c1t:#4a4608;--c2:#ebe054;--c2t:#2e2b04;--c3:#dfd000;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+  }
+}
 .s{font-family:'SG',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 .m{font-family:'JB',ui-monospace,SFMono-Regular,Menlo,monospace}
 .up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
@@ -8,19 +24,12 @@
 .st{transform-box:fill-box;transform-origin:center;animation:st .6s cubic-bezier(.34,1.56,.64,1) .7s both}@keyframes st{from{opacity:0;transform:rotate(-14deg) scale(.6)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1e1e25"/></pattern></defs><rect width="1200" height="300" rx="22" fill="#0e0e11"/><rect width="1200" height="300" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="299" rx="21.5" fill="none" stroke="#26262d"/>
-<g class="up" transform="translate(40,52) scale(.72)"><path d="M46 18 H154 V122 C154 152 130 170 100 182 C70 170 46 152 46 122 Z" fill="none" stroke="#f1f1ec" stroke-width="9"/>
-<clipPath id="crin"><path d="M62 34 H138 V120 C138 142 121 156 100 165 C79 156 62 142 62 120 Z"/></clipPath>
-<g clip-path="url(#crin)">
-  <rect x="62" y="34" width="34" height="8" fill="#fff500"/>
-  <rect x="104" y="34" width="34" height="8" fill="#f1f1ec"/>
-  <path d="M62 50 H96 V72 H76 V92 H96 V158 H62 V136 H82 V112 H62 Z" fill="#f1f1ec"/>
-  <path d="M104 50 H116 V95 H126 V50 H138 V165 H126 V111 H116 V165 H104 Z" fill="#f1f1ec"/>
-</g></g>
-<text x="206" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="#f1f1ec" style="animation-delay:.1s">Hi, I'm</text>
-<rect x="410" y="60" width="204" height="76" rx="12" fill="#fff500" class="up" style="animation-delay:.2s"/>
-<text x="424" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="#0e0e11" style="animation-delay:.2s">Sagar</text>
-<text x="208" y="176" class="s up" font-size="22" fill="#b9b9c0" style="animation-delay:.3s">CS (AI &amp; ML) undergrad at PES University. I build full-stack &amp; creative tech.</text>
-<g class="up" style="animation-delay:0.45s"><rect x="208" y="214" width="173" height="36" rx="18" fill="#15151a" stroke="#fff500"/><text x="223" y="237" class="m" font-size="14" fill="#f1f1ec">MERN &amp; full-stack</text></g><g class="up" style="animation-delay:0.53s"><rect x="393" y="214" width="173" height="36" rx="18" fill="#15151a" stroke="#2c2c34"/><text x="408" y="237" class="m" font-size="14" fill="#f1f1ec">C++ · Python · C#</text></g><g class="up" style="animation-delay:0.61s"><rect x="578" y="214" width="190" height="36" rx="18" fill="#15151a" stroke="#2c2c34"/><text x="593" y="237" class="m" font-size="14" fill="#f1f1ec">AI &amp; ML · Bangalore</text></g>
-<g class="st"><g transform="rotate(-4 1032 70)"><rect x="926" y="44" width="212" height="50" rx="10" fill="#fff500"/><text x="1032" y="76" class="m" font-size="18" font-weight="700" fill="#0e0e11" text-anchor="middle">sagarhutagi.tech</text></g></g>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="300" rx="22" fill="var(--bg)"/><rect width="1200" height="300" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="299" rx="21.5" fill="none" stroke="var(--bd)"/>
+<g class="up" transform="translate(40,92) scale(.42)"><path fill-rule="evenodd" fill="var(--fg)" d="M 317,30 L 290,42 L 269,112 C 266.71,114.27 263.73,113.71 261.12,114.39 C 260.00,114.68 258.96,115.20 257.87,115.56 C 256.35,116.06 254.75,116.27 253.18,116.58 C 252.05,116.81 250.94,117.09 249.81,117.40 C 243.55,119.11 237.02,121.58 230.83,123.45 C 229.60,123.82 228.38,124.17 227.16,124.54 C 225.15,125.15 223.14,125.80 221.14,126.45 C 219.13,127.09 217.12,127.73 215.13,128.46 C 214.05,128.85 212.97,129.28 211.88,129.63 C 209.88,130.28 207.85,130.70 205.84,131.39 C 201.93,132.73 198.11,135.09 193.95,135.76 C 191.81,136.10 189.58,136.00 188.00,138.00 C 187.32,135.53 188.25,132.72 188.72,129.81 C 189.75,123.36 188.49,116.38 184.98,111.02 C 179.11,102.03 166.95,97.59 156.48,94.20 C 149.14,91.83 142.64,89.97 135.11,87.68 C 126.80,85.16 117.24,82.13 113.02,74.95 C 112.30,73.71 111.73,72.34 111.37,70.92 C 110.82,68.69 110.81,66.31 111.27,64.11 C 112.53,58.15 117.31,53.46 122.20,49.14 C 133.42,39.23 145.23,31.26 157.94,25.02 C 162.56,22.75 167.31,20.71 172.08,18.67 C 185.88,12.80 199.97,6.99 214.18,3.56 C 219.74,2.21 225.33,1.24 231.00,0.00 L 211,0 C 195.05,2.32 177.65,5.73 161.83,10.51 C 148.14,14.64 135.63,19.80 122.39,26.27 C 103.57,35.47 83.26,47.34 77.65,66.83 C 76.56,70.60 76.03,74.67 77.13,78.26 C 78.16,81.64 80.64,84.61 83.65,86.92 C 88.66,90.77 95.12,92.80 101.24,94.60 C 103.95,95.39 106.58,96.13 109.23,96.74 C 120.50,99.33 131.91,99.44 144.03,103.27 C 152.64,105.99 161.61,110.60 163.26,118.09 C 163.88,120.89 163.47,124.10 162.45,126.99 C 158.18,139.13 143.10,145.76 131.49,151.71 C 127.10,153.96 123.21,156.11 119.16,158.28 C 73.30,182.86 7.67,209.40 0.00,270.00 C 19.36,237.82 52.51,217.88 84.84,201.54 C 94.93,196.44 104.93,191.69 115.21,187.10 C 143.92,174.28 174.74,162.71 204.11,151.21 C 226.08,142.60 247.23,134.04 267.00,118.00 L 244,221 L 270,207 Z M 182,172 C 170.20,176.74 159.76,186.63 152.00,197.00 L 134,273 L 162,257 Z M 205,63 L 177,76 C 173.69,80.50 172.54,85.35 174.46,88.58 C 176.24,91.57 180.65,93.17 184.63,95.32 C 187.77,97.02 190.64,99.07 192.37,101.78 C 193.35,103.31 193.96,105.06 194.00,107.00 Z"/></g>
+<text x="206" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="var(--fg)" style="animation-delay:.1s">Hi, I'm</text>
+<rect x="410" y="60" width="204" height="76" rx="12" fill="var(--acc)" class="up" style="animation-delay:.2s"/>
+<text x="424" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="var(--acc-fg)" style="animation-delay:.2s">Sagar</text>
+<text x="208" y="176" class="s up" font-size="22" fill="var(--sub)" style="animation-delay:.3s">CS (AI &amp; ML) undergrad at PES University. I build full-stack, systems &amp; creative tech.</text>
+<g class="up" style="animation-delay:0.45s"><rect x="208" y="214" width="173" height="36" rx="18" fill="var(--tile)" stroke="var(--acc)"/><text x="223" y="237" class="m" font-size="14" fill="var(--fg)">MERN &amp; full-stack</text></g><g class="up" style="animation-delay:0.53s"><rect x="393" y="214" width="190" height="36" rx="18" fill="var(--tile)" stroke="var(--bd2)"/><text x="408" y="237" class="m" font-size="14" fill="var(--fg)">Rust · Python · C++</text></g><g class="up" style="animation-delay:0.61s"><rect x="594" y="214" width="190" height="36" rx="18" fill="var(--tile)" stroke="var(--bd2)"/><text x="609" y="237" class="m" font-size="14" fill="var(--fg)">AI &amp; ML · Bangalore</text></g>
+<g class="st"><g transform="rotate(-4 1032 70)"><rect x="926" y="44" width="212" height="50" rx="10" fill="var(--acc)"/><text x="1032" y="76" class="m" font-size="18" font-weight="700" fill="var(--acc-fg)" text-anchor="middle">sagarhutagi.tech</text></g></g>
 </svg>
