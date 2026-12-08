@@ -28,8 +28,8 @@
 <text x="48" y="64" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="var(--fg)">Skill Radar</text>
 <text x="1152" y="62" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">4 core pillars</text>
 <polygon points="228,144 262,178 228,212 194,178" fill="none" stroke="var(--bd)" stroke-width="1"/><polygon points="228,110 296,178 228,246 160,178" fill="none" stroke="var(--bd)" stroke-width="1"/><polygon points="228,76 330,178 228,280 126,178" fill="none" stroke="var(--bd)" stroke-width="1"/><line x1="228" y1="76" x2="228" y2="280" stroke="var(--bd)" stroke-width="1"/><line x1="126" y1="178" x2="330" y2="178" stroke="var(--bd)" stroke-width="1"/>
-<polygon points="228,89 319,178 228,261 141,178" fill="var(--acc)" fill-opacity=".18" stroke="var(--acc)" stroke-width="2.5" class="up"/>
-<circle cx="228" cy="89" r="5" fill="var(--acc)"/><circle cx="319" cy="178" r="5" fill="var(--acc)"/><circle cx="228" cy="261" r="5" fill="var(--acc)"/><circle cx="141" cy="178" r="5" fill="var(--acc)"/>
+<polygon points="228,103 314,178 228,220 135,178" fill="var(--acc)" fill-opacity=".18" stroke="var(--acc)" stroke-width="2.5" class="up"/>
+<circle cx="228" cy="103" r="5" fill="var(--acc)"/><circle cx="314" cy="178" r="5" fill="var(--acc)"/><circle cx="228" cy="220" r="5" fill="var(--acc)"/><circle cx="135" cy="178" r="5" fill="var(--acc)"/>
 <text x="228" y="62" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="middle">AI &amp; ML</text>
 <text x="344" y="182" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="start">WEB</text>
 <text x="228" y="304" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="middle">CREATIVE</text>

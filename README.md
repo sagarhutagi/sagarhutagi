@@ -17,7 +17,7 @@
 
 <img src="img/langs.svg" width="100%" alt="Top languages across public repositories">
 <img src="img/radar.svg" width="100%" alt="Skill radar across AI & ML, Web & WASM, Systems, and Creative Tech">
-<a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/writings.svg" width="100%" alt="Writings on sagarhutagi.tech"></a>
+<a href="https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26" target="_blank" rel="noopener noreferrer"><img src="img/writings.svg" width="100%" alt="Writings on sagarhutagi.tech"></a>
 <img src="img/heatmap.svg" width="100%" alt="Contributions per day, last 6 months">
 <img src="img/months.svg" width="100%" alt="Contributions per month, last 12 months">
 <img src="img/terminal.svg" width="100%" alt="whoami, stack, live git log, and SHA256 randomart">

@@ -621,8 +621,8 @@ axes = (
     f'<line x1="{cx}" y1="{cy-R}" x2="{cx}" y2="{cy+R}" stroke="var(--bd)" stroke-width="1"/>'
     f'<line x1="{cx-R}" y1="{cy}" x2="{cx+R}" y2="{cy}" stroke="var(--bd)" stroke-width="1"/>'
 )
-# Scores: AI & ML=0.88, Web=0.90, Creative=0.82, Systems=0.86
-pts = [(cx, cy - int(R * 0.88)), (cx + int(R * 0.90), cy), (cx, cy + int(R * 0.82)), (cx - int(R * 0.86), cy)]
+# Scores: AI & ML=0.74, Web=0.85, Creative=0.42, Systems=0.92
+pts = [(cx, cy - int(R * 0.74)), (cx + int(R * 0.85), cy), (cx, cy + int(R * 0.42)), (cx - int(R * 0.92), cy)]
 poly_pts = ' '.join(f'{px},{py}' for px, py in pts)
 dots_svg = ''.join(f'<circle cx="{px}" cy="{py}" r="5" fill="var(--acc)"/>' for px, py in pts)
 
@@ -669,26 +669,7 @@ w(
 </svg>''',
 )
 
-# ---- terminal with live git log -1 & SHA256 randomart ----
-dna_seq = [sum(n for _, n in w_) for w_ in last]
-dna_hash = hashlib.sha256((','.join(map(str, dna_seq)) + ':' + r_sha).encode()).hexdigest()
-# Deterministic 13x5 ASCII randomart from dna_hash
-ART_CHARS = ' .o+=*BOX@%&#/^E'
-grid = [[0] * 13 for _ in range(5)]
-px_a, py_a = 6, 2
-for byte_hex in [dna_hash[i : i + 2] for i in range(0, 32, 2)]:
-    val = int(byte_hex, 16)
-    for step in range(4):
-        bits = (val >> (step * 2)) & 3
-        px_a = max(0, min(12, px_a + (1 if bits & 1 else -1)))
-        py_a = max(0, min(4, py_a + (1 if bits & 2 else -1)))
-        grid[py_a][px_a] = min(len(ART_CHARS) - 1, grid[py_a][px_a] + 1)
-
-art_lines = ['+--[SHA256-DNA]--+']
-for row in grid:
-    art_lines.append('| ' + ''.join(ART_CHARS[v] for v in row) + '  |')
-art_lines.append('+-----[SAGAR]----+')
-
+# ---- terminal with live git log -1 ----
 lines = [
     ('$', 'whoami', 'p'),
     ('', 'sagar hutagi  ·  b.tech cse (ai & ml)  ·  bangalore', 'b'),
@@ -699,7 +680,7 @@ lines = [
     ('→', 'infra:     Docker · Linux · Terminal', 'n'),
     ('→', 'creative:  Blender · Unity · Unreal Engine · Premiere Pro', 'n'),
     ('$', 'git log -1 --oneline', 'p'),
-    ('→', f'{r_sha}  {r_name}: {trunc(r_msg, 46)}', 'n'),
+    ('→', f'{r_sha}  {r_name}: {trunc(r_msg, 56)}', 'n'),
 ]
 y, out = 112, []
 for i, (p, t, k) in enumerate(lines):
@@ -715,11 +696,6 @@ for i, (p, t, k) in enumerate(lines):
         + f'<text x="{90 if p else 64}" y="{y}" class="m" font-size="18" font-weight="{fw}" fill="{tc}">{esc(t)}</text></g>'
     )
     y += 34
-
-# Render randomart box on the right side of the terminal
-art_svg = []
-for ai, aline in enumerate(art_lines):
-    art_svg.append(f'<text x="900" y="{132 + ai * 24}" class="m" font-size="14" fill="{"var(--acc)" if ai in (0, len(art_lines)-1) else "var(--mut)"}">{esc(aline)}</text>')
 
 H = y + 52
 out.append(
@@ -743,7 +719,6 @@ w(
 <text x="600" y="57" class="m" font-size="14" fill="var(--dim)" text-anchor="middle">sagar@sagarhutagi: ~</text>
 <line x1="24" y1="76" x2="1176" y2="76" stroke="var(--bd)"/>
 {''.join(out)}
-<g class="up" style="animation-delay:1.8s">{''.join(art_svg)}</g>
 </svg>''',
 )
 
