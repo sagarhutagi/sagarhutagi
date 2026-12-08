@@ -5,8 +5,10 @@
 # Supports both dark (default) and light (@media prefers-color-scheme: light) themes.
 # Run: GH_TOKEN=... python draw.py && python build.py
 import datetime as dt
+import hashlib
 import html
 import json
+import math
 import os
 import re
 import subprocess
@@ -148,59 +150,6 @@ for name, label, sub, hot in buttons:
 </svg>''',
     )
 
-# ---- terminal ----
-lines = [
-    ('$', 'whoami', 'p'),
-    ('', 'sagar hutagi  ·  b.tech cse (ai & ml)  ·  bangalore', 'b'),
-    ('', 'Building full-stack web apps, systems code, and 3D / game experiences.', 'o'),
-    ('$', 'cat stack.txt', 'p'),
-    ('→', 'web:       MERN Stack · MySQL · Git · GitHub', 'n'),
-    ('→', 'code:      C++ · Python · C# · Rust · DSA', 'n'),
-    ('→', 'infra:     Docker · Linux · Terminal', 'n'),
-    ('→', 'creative:  Blender · Unity · Unreal Engine · Premiere Pro', 'n'),
-    ('$', 'cat edu.txt', 'p'),
-    ('→', 'PES University, Bangalore — B.Tech CSE (AI & ML) [Present]', 'n'),
-    ('→', 'JNV North Canara, Karnataka — 10th & 12th (CBSE)', 'n'),
-]
-y, out = 112, []
-for i, (p, t, k) in enumerate(lines):
-    if k == 'p' and i:
-        y += 12
-    d = 0.4 + i * 0.28
-    pc = 'var(--acc)' if p == '$' else 'var(--dim)'
-    tc = {'p': 'var(--fg)', 'b': 'var(--fg)', 'o': 'var(--sub)', 'n': 'var(--sub)'}[k]
-    fw = '700' if k in 'pb' else '400'
-    out.append(
-        f'<g class="ty" style="animation-delay:{d:.2f}s">'
-        + (f'<text x="64" y="{y}" class="m" font-size="18" font-weight="700" fill="{pc}">{esc(p)}</text>' if p else '')
-        + f'<text x="{90 if p else 64}" y="{y}" class="m" font-size="18" font-weight="{fw}" fill="{tc}">{esc(t)}</text></g>'
-    )
-    y += 34
-H = y + 52
-out.append(
-    f'<g class="ty" style="animation-delay:{.4 + len(lines)*.28:.2f}s">'
-    f'<text x="64" y="{y + 12}" class="m" font-size="18" font-weight="700" fill="var(--acc)">$</text>'
-    f'<rect x="90" y="{y - 3}" width="11" height="20" fill="var(--acc)" class="bl"/></g>'
-)
-w(
-    'terminal',
-    HEAD.format(
-        w=1200,
-        h=H + 20,
-        a=esc('whoami: Sagar Hutagi, B.Tech CSE (AI & ML) at PES University, Bangalore.'),
-        css='.ty{animation:ty .5s steps(18) both}@keyframes ty{from{clip-path:inset(0 100% 0 0)}}.bl{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}',
-    )
-    + DOTS
-    + card(1200, H + 20)
-    + f'''
-<rect x="24" y="24" width="1152" height="{H - 28}" rx="14" fill="var(--term)" stroke="var(--bd)"/>
-<circle cx="50" cy="52" r="6" fill="#ff6b6b"/><circle cx="70" cy="52" r="6" fill="var(--bd2)"/><circle cx="90" cy="52" r="6" fill="var(--acc)"/>
-<text x="600" y="57" class="m" font-size="14" fill="var(--dim)" text-anchor="middle">sagar@sagarhutagi: ~</text>
-<line x1="24" y1="76" x2="1176" y2="76" stroke="var(--bd)"/>
-{''.join(out)}
-</svg>''',
-)
-
 # ---- bottom banner ----
 w(
     'banner',
@@ -235,12 +184,16 @@ q = '''{
       nodes{
         name
         pushedAt
+        primaryLanguage{ name color }
         defaultBranchRef{
           target{
             ... on Commit{
               messageHeadline
               committedDate
               oid
+              history(first:20){
+                nodes{ committedDate }
+              }
             }
           }
         }
@@ -668,4 +621,300 @@ w(
 </svg>''',
 )
 
-print('drawn', today, '| last year:', cal['totalContributions'], '| top month:', full[bk], '| streak:', cur_streak, 'best:', best_streak, '| gh followers:', gh_followers, '| langs:', len(top_langs), '| site projects:', len(projects), '| now:', r_name)
+# ---- creative #1: generative "Commit DNA" artwork (dna.svg) ----
+dna_seq = [sum(n for _, n in w_) for w_ in last]
+dna_seed_str = ','.join(map(str, dna_seq)) + ':' + r_sha
+dna_hash = hashlib.sha256(dna_seed_str.encode()).hexdigest()
+max_wk = max(dna_seq) or 1
+dna_paths = []
+dna_nodes = []
+for layer in range(7):
+    pts_w = []
+    phase = int(dna_hash[layer * 4 : layer * 4 + 4], 16) / 65535 * math.tau
+    freq = 1.4 + layer * 0.45
+    amp_base = 16 + layer * 6
+    for i in range(96):
+        t = i / 95
+        x = 48 + t * 1104
+        wk_idx = min(len(dna_seq) - 1, int(t * len(dna_seq)))
+        energy = 0.25 + 0.75 * (dna_seq[wk_idx] / max_wk)
+        y = 148 + math.sin(t * math.tau * freq + phase) * amp_base * energy + math.cos(t * math.tau * (freq * 0.5) - phase) * 14
+        pts_w.append(f'{x:.1f},{y:.1f}')
+    is_hot = layer in (2, 5)
+    col = 'var(--acc)' if is_hot else 'var(--bd2)'
+    op = '0.9' if is_hot else f'{0.35 + layer * 0.06:.2f}'
+    sw = '2.2' if is_hot else '1.2'
+    dna_paths.append(f'<polyline points="{" ".join(pts_w)}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-opacity="{op}" class="up" style="animation-delay:{.1 + layer*.06:.2f}s"/>')
+
+for wi, wtot in enumerate(dna_seq):
+    if wtot >= max_wk * 0.55:
+        x = 48 + (wi / max(len(dna_seq) - 1, 1)) * 1104
+        dna_nodes.append(f'<circle cx="{x:.1f}" cy="148" r="{3 + 4 * (wtot / max_wk):.1f}" fill="var(--acc)" opacity=".85"/>')
+
+w(
+    'dna',
+    HEAD.format(
+        w=1200,
+        h=250,
+        a=esc(f'Generative Commit DNA waveform seeded from 26 weeks of contributions ({dna_hash[:12]}).'),
+        css='',
+    )
+    + DOTS
+    + card(1200, 250)
+    + f'''
+<text x="48" y="64" class="s up" font-size="30" font-weight="800" letter-spacing="-0.8" fill="var(--fg)">Commit DNA</text>
+<text x="1152" y="62" class="m up" font-size="13" fill="var(--dim)" text-anchor="end">SHA256 · {dna_hash[:12]}</text>
+<line x1="48" y1="148" x2="1152" y2="148" stroke="var(--bd)" stroke-dasharray="3 5"/>
+{''.join(dna_paths)}
+{''.join(dna_nodes)}
+<text x="48" y="222" class="m" font-size="13" fill="var(--dim)">26-week contribution energy modulated into 7 harmonic layers</text>
+</svg>''',
+)
+
+# ---- creative #2: 24-hour polar "Commit Clock" in IST (rhythm.svg) ----
+ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+hour_counts = [0] * 24
+for r in user_data['repositories']['nodes'][:15]:
+    tgt = (r.get('defaultBranchRef') or {}).get('target') or {}
+    for c in (tgt.get('history') or {}).get('nodes', []):
+        ts = c.get('committedDate')
+        if ts:
+            dt_ist = dt.datetime.fromisoformat(ts.replace('Z', '+00:00')).astimezone(ist_tz)
+            hour_counts[dt_ist.hour] += 1
+
+total_sampled = sum(hour_counts) or 1
+max_hr = max(hour_counts) or 1
+peak_hr = hour_counts.index(max_hr)
+peak_end = (peak_hr + 2) % 24
+persona = 'Night Owl' if (peak_hr >= 21 or peak_hr < 5) else ('Early Bird' if peak_hr < 11 else 'Day Builder')
+
+rcx, rcy, r_max, r_min = 228, 178, 108, 28
+clock_rings = ''.join(
+    f'<circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="var(--bd)" stroke-width="1"/>'
+    for rr in (28, 55, 82, 108)
+)
+wedges = []
+for h_idx, cnt in enumerate(hour_counts):
+    ang = (h_idx / 24) * math.tau - math.pi / 2
+    r_len = r_min + (r_max - r_min) * (cnt / max_hr) if cnt else r_min + 4
+    x1 = rcx + r_min * math.cos(ang)
+    y1 = rcy + r_min * math.sin(ang)
+    x2 = rcx + r_len * math.cos(ang)
+    y2 = rcy + r_len * math.sin(ang)
+    is_peak = cnt == max_hr and cnt > 0
+    col = 'var(--acc)' if is_peak else ('var(--sub)' if cnt >= max_hr * 0.5 else 'var(--bd2)')
+    sw = '6' if is_peak else '4'
+    wedges.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>')
+
+hour_labels = (
+    f'<text x="{rcx}" y="{rcy - r_max - 12}" class="m" font-size="12" fill="var(--mut)" text-anchor="middle">00:00</text>'
+    f'<text x="{rcx + r_max + 12}" y="{rcy + 4}" class="m" font-size="12" fill="var(--mut)" text-anchor="start">06:00</text>'
+    f'<text x="{rcx}" y="{rcy + r_max + 20}" class="m" font-size="12" fill="var(--mut)" text-anchor="middle">12:00</text>'
+    f'<text x="{rcx - r_max - 12}" y="{rcy + 4}" class="m" font-size="12" fill="var(--mut)" text-anchor="end">18:00</text>'
+)
+
+rhythm_tiles = [
+    ('PEAK WINDOW (IST)', f'{peak_hr:02d}:00 – {peak_end:02d}:00', f'{max_hr} commits in peak hour', 1),
+    ('CODING RHYTHM', persona, f'{sum(hour_counts)} recent commits sampled', 0),
+]
+rt_svg = []
+for i, (lbl, big, sub, hot) in enumerate(rhythm_tiles):
+    rx = 460 + i * 356
+    fg, s_col, bg = ('var(--acc-fg)', 'var(--acc-sub)', 'var(--acc)') if hot else ('var(--fg)', 'var(--mut)', 'var(--tile)')
+    rt_svg.append(
+        f'<g class="up" style="animation-delay:{.15 + i*.1:.2f}s">'
+        f'<rect x="{rx}" y="106" width="336" height="148" rx="16" fill="{bg}" stroke="{"var(--acc)" if hot else "var(--bd)"}"/>'
+        f'<text x="{rx + 22}" y="140" class="m" font-size="13" font-weight="700" fill="{s_col}">{esc(lbl)}</text>'
+        f'<text x="{rx + 22}" y="196" class="s" font-size="38" font-weight="800" letter-spacing="-1.2" fill="{fg}">{esc(big)}</text>'
+        f'<text x="{rx + 22}" y="232" class="m" font-size="13" fill="{s_col}">{esc(sub)}</text>'
+        f'</g>'
+    )
+
+w(
+    'rhythm',
+    HEAD.format(
+        w=1200,
+        h=340,
+        a=esc(f'24-hour IST commit clock: {persona}, peak window {peak_hr:02d}:00 to {peak_end:02d}:00 IST.'),
+        css='',
+    )
+    + DOTS
+    + card(1200, 340)
+    + f'''
+<text x="48" y="64" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="var(--fg)">Commit Clock</text>
+<text x="1152" y="62" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">IST (UTC+05:30)</text>
+{clock_rings}{''.join(wedges)}{hour_labels}
+<circle cx="{rcx}" cy="{rcy}" r="8" fill="var(--acc)"/>
+{''.join(rt_svg)}
+<text x="460" y="290" class="m" font-size="13" fill="var(--dim)">24h radial distribution across recent public commits</text>
+</svg>''',
+)
+
+# ---- creative #3: animated "Black Hole" accretion disk (blackhole.svg) ----
+w(
+    'blackhole',
+    HEAD.format(
+        w=1200,
+        h=220,
+        a=esc('Event Horizon — animated Black Hole accretion disk centerpiece.'),
+        css='.orb1{transform-box:fill-box;transform-origin:center;animation:sp1 22s linear infinite}@keyframes sp1{to{transform:rotate(360deg)}}.orb2{transform-box:fill-box;transform-origin:center;animation:sp2 36s linear infinite reverse}@keyframes sp2{to{transform:rotate(360deg)}}',
+    )
+    + DOTS
+    + card(1200, 220)
+    + f'''
+<g transform="translate(600,110)">
+  <ellipse cx="0" cy="0" rx="220" ry="42" fill="none" stroke="var(--bd)" stroke-width="1" transform="rotate(-10)"/>
+  <ellipse cx="0" cy="0" rx="170" ry="30" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-opacity=".55" stroke-dasharray="14 10" transform="rotate(-10)" class="orb1"/>
+  <ellipse cx="0" cy="0" rx="124" ry="20" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-opacity=".45" stroke-dasharray="6 8" transform="rotate(-10)" class="orb2"/>
+  <circle cx="0" cy="0" r="46" fill="none" stroke="var(--acc)" stroke-width="2" stroke-opacity=".75"/>
+  <circle cx="0" cy="0" r="38" fill="#050507" stroke="var(--acc)" stroke-width="1.5"/>
+  <circle cx="-130" cy="-24" r="3" fill="var(--acc)" transform="rotate(-10)"/>
+  <circle cx="155" cy="18" r="2.5" fill="var(--fg)" transform="rotate(-10)"/>
+</g>
+<text x="48" y="64" class="m up" font-size="13" font-weight="700" fill="var(--mut)" letter-spacing=".8">EVENT HORIZON</text>
+<text x="48" y="168" class="m up" font-size="13" fill="var(--dim)">BLACK HOLE · BLENDER · UNREAL</text>
+<text x="1152" y="64" class="m up" font-size="13" fill="var(--dim)" text-anchor="end">ZERO TRACE</text>
+<text x="1152" y="168" class="m up" font-size="13" fill="var(--acc)" text-anchor="end">24H EPHEMERAL</text>
+</svg>''',
+)
+
+# ---- creative #4: repo-to-language constellation graph (graph.svg) ----
+g_repos = [r for r in user_data['repositories']['nodes'] if r.get('primaryLanguage')][:6]
+hub_langs = []
+for r in g_repos:
+    ln = r['primaryLanguage']['name']
+    if ln not in [h[0] for h in hub_langs]:
+        hub_langs.append((ln, r['primaryLanguage'].get('color') or '#fff500'))
+hub_langs = hub_langs[:4]
+
+hub_pos = {}
+for i, (ln, lcol) in enumerate(hub_langs):
+    hx = 260 + i * 225
+    hy = 115
+    hub_pos[ln] = (hx, hy, lcol)
+
+edges_svg = []
+repo_nodes_svg = []
+for i, r in enumerate(g_repos):
+    rx = 130 + i * 188
+    ry = 258 + (18 if i % 2 else -14)
+    ln = r['primaryLanguage']['name']
+    hx, hy, lcol = hub_pos.get(ln, (600, 115, '#fff500'))
+    edges_svg.append(
+        f'<line x1="{hx}" y1="{hy}" x2="{rx}" y2="{ry}" stroke="{lcol}" stroke-opacity=".45" stroke-width="1.8"/>'
+        f'<line x1="{hx}" y1="{hy}" x2="{rx}" y2="{ry}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/>'
+    )
+    repo_nodes_svg.append(
+        f'<g class="up" style="animation-delay:{.2 + i*.06:.2f}s">'
+        f'<rect x="{rx - 76}" y="{ry - 22}" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/>'
+        f'<circle cx="{rx - 56}" cy="{ry}" r="5" fill="{lcol}"/>'
+        f'<text x="{rx - 44}" y="{ry + 5}" class="m" font-size="13" font-weight="700" fill="var(--fg)">{esc(trunc(r["name"], 13))}</text>'
+        f'</g>'
+    )
+
+hub_nodes_svg = []
+for ln, (hx, hy, lcol) in hub_pos.items():
+    hub_nodes_svg.append(
+        f'<g class="up">'
+        f'<rect x="{hx - 64}" y="{hy - 22}" width="128" height="44" rx="22" fill="var(--acc-fg)" stroke="{lcol}" stroke-width="2"/>'
+        f'<circle cx="{hx - 40}" cy="{hy}" r="6" fill="{lcol}"/>'
+        f'<text x="{hx - 26}" y="{hy + 5}" class="m" font-size="14" font-weight="700" fill="#f1f1ec">{esc(ln)}</text>'
+        f'</g>'
+    )
+
+w(
+    'graph',
+    HEAD.format(
+        w=1200,
+        h=340,
+        a=esc('Repository to language constellation graph.'),
+        css='.sig{animation:sg 2.4s linear infinite}@keyframes sg{to{stroke-dashoffset:-60}}',
+    )
+    + DOTS
+    + card(1200, 340)
+    + f'''
+<text x="48" y="60" class="s up" font-size="32" font-weight="800" letter-spacing="-1" fill="var(--fg)">Constellation</text>
+<text x="1152" y="58" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">repos ↔ languages</text>
+{''.join(edges_svg)}
+{''.join(hub_nodes_svg)}
+{''.join(repo_nodes_svg)}
+</svg>''',
+)
+
+# ---- creative #5: upgraded terminal with live git log -1 & SHA256 randomart ----
+# Deterministic 13x5 ASCII randomart from dna_hash
+ART_CHARS = ' .o+=*BOX@%&#/^E'
+grid = [[0] * 13 for _ in range(5)]
+px_a, py_a = 6, 2
+for byte_hex in [dna_hash[i : i + 2] for i in range(0, 32, 2)]:
+    val = int(byte_hex, 16)
+    for step in range(4):
+        bits = (val >> (step * 2)) & 3
+        px_a = max(0, min(12, px_a + (1 if bits & 1 else -1)))
+        py_a = max(0, min(4, py_a + (1 if bits & 2 else -1)))
+        grid[py_a][px_a] = min(len(ART_CHARS) - 1, grid[py_a][px_a] + 1)
+
+art_lines = ['+--[SHA256-DNA]--+']
+for row in grid:
+    art_lines.append('| ' + ''.join(ART_CHARS[v] for v in row) + '  |')
+art_lines.append('+-----[SAGAR]----+')
+
+lines = [
+    ('$', 'whoami', 'p'),
+    ('', 'sagar hutagi  ·  b.tech cse (ai & ml)  ·  bangalore', 'b'),
+    ('', 'Building full-stack web apps, systems code, and 3D / game experiences.', 'o'),
+    ('$', 'cat stack.txt', 'p'),
+    ('→', 'web:       MERN Stack · MySQL · Git · GitHub', 'n'),
+    ('→', 'code:      C++ · Python · C# · Rust · DSA', 'n'),
+    ('→', 'infra:     Docker · Linux · Terminal', 'n'),
+    ('→', 'creative:  Blender · Unity · Unreal Engine · Premiere Pro', 'n'),
+    ('$', 'git log -1 --oneline', 'p'),
+    ('→', f'{r_sha}  {r_name}: {trunc(r_msg, 46)}', 'n'),
+]
+y, out = 112, []
+for i, (p, t, k) in enumerate(lines):
+    if k == 'p' and i:
+        y += 12
+    d = 0.35 + i * 0.24
+    pc = 'var(--acc)' if p == '$' else 'var(--dim)'
+    tc = {'p': 'var(--fg)', 'b': 'var(--fg)', 'o': 'var(--sub)', 'n': 'var(--sub)'}[k]
+    fw = '700' if k in 'pb' else '400'
+    out.append(
+        f'<g class="ty" style="animation-delay:{d:.2f}s">'
+        + (f'<text x="64" y="{y}" class="m" font-size="18" font-weight="700" fill="{pc}">{esc(p)}</text>' if p else '')
+        + f'<text x="{90 if p else 64}" y="{y}" class="m" font-size="18" font-weight="{fw}" fill="{tc}">{esc(t)}</text></g>'
+    )
+    y += 34
+
+# Render randomart box on the right side of the terminal
+art_svg = []
+for ai, aline in enumerate(art_lines):
+    art_svg.append(f'<text x="900" y="{132 + ai * 24}" class="m" font-size="14" fill="{"var(--acc)" if ai in (0, len(art_lines)-1) else "var(--mut)"}">{esc(aline)}</text>')
+
+H = y + 52
+out.append(
+    f'<g class="ty" style="animation-delay:{.35 + len(lines)*.24:.2f}s">'
+    f'<text x="64" y="{y + 12}" class="m" font-size="18" font-weight="700" fill="var(--acc)">$</text>'
+    f'<rect x="90" y="{y - 3}" width="11" height="20" fill="var(--acc)" class="bl"/></g>'
+)
+w(
+    'terminal',
+    HEAD.format(
+        w=1200,
+        h=H + 20,
+        a=esc('whoami: Sagar Hutagi, B.Tech CSE (AI & ML) at PES University, Bangalore.'),
+        css='.ty{animation:ty .5s steps(18) both}@keyframes ty{from{clip-path:inset(0 100% 0 0)}}.bl{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}',
+    )
+    + DOTS
+    + card(1200, H + 20)
+    + f'''
+<rect x="24" y="24" width="1152" height="{H - 28}" rx="14" fill="var(--term)" stroke="var(--bd)"/>
+<circle cx="50" cy="52" r="6" fill="#ff6b6b"/><circle cx="70" cy="52" r="6" fill="var(--bd2)"/><circle cx="90" cy="52" r="6" fill="var(--acc)"/>
+<text x="600" y="57" class="m" font-size="14" fill="var(--dim)" text-anchor="middle">sagar@sagarhutagi: ~</text>
+<line x1="24" y1="76" x2="1176" y2="76" stroke="var(--bd)"/>
+{''.join(out)}
+<g class="up" style="animation-delay:1.8s">{''.join(art_svg)}</g>
+</svg>''',
+)
+
+print('drawn', today, '| last year:', cal['totalContributions'], '| top month:', full[bk], '| streak:', cur_streak, 'best:', best_streak, '| gh followers:', gh_followers, '| langs:', len(top_langs), '| site projects:', len(projects), '| now:', r_name, '| peak IST:', f'{peak_hr:02d}:00')

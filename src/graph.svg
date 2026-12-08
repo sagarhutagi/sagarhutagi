@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Repository to language constellation graph.">
+<style>
+/*FONTS*/
+:root{
+  --bg:#0e0e11;--dot:#1e1e25;--bd:#26262d;--bd2:#2c2c34;--tile:#15151a;--term:#121217;
+  --fg:#f1f1ec;--sub:#b9b9c0;--mut:#9d9da5;--dim:#7f7f88;
+  --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+  --bar:#2e2e36;--track:#1d1d23;
+  --c0:#17171c;--c0t:#3a3a42;--c1:#3a380f;--c1t:#d8d39a;--c2:#6e6a12;--c2t:#f1f1ec;--c3:#b8b20c;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#fafaf7;--dot:#e5e5df;--bd:#d8d8d0;--bd2:#c8c8bf;--tile:#f0f0ea;--term:#ffffff;
+    --fg:#111114;--sub:#45454d;--mut:#5c5c66;--dim:#767680;
+    --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+    --bar:#d6d6ce;--track:#e4e4dc;
+    --c0:#ecece5;--c0t:#9a9aa2;--c1:#f5f0a6;--c1t:#4a4608;--c2:#ebe054;--c2t:#2e2b04;--c3:#dfd000;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+  }
+}
+.s{font-family:'SG',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.m{font-family:'JB',ui-monospace,SFMono-Regular,Menlo,monospace}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.sig{animation:sg 2.4s linear infinite}@keyframes sg{to{stroke-dashoffset:-60}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="340" rx="22" fill="var(--bg)"/><rect width="1200" height="340" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="339" rx="21.5" fill="none" stroke="var(--bd)"/>
+<text x="48" y="60" class="s up" font-size="32" font-weight="800" letter-spacing="-1" fill="var(--fg)">Constellation</text>
+<text x="1152" y="58" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">repos ↔ languages</text>
+<line x1="260" y1="115" x2="130" y2="244" stroke="#3572A5" stroke-opacity=".45" stroke-width="1.8"/><line x1="260" y1="115" x2="130" y2="244" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/><line x1="485" y1="115" x2="318" y2="276" stroke="#A97BFF" stroke-opacity=".45" stroke-width="1.8"/><line x1="485" y1="115" x2="318" y2="276" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/><line x1="260" y1="115" x2="506" y2="244" stroke="#3572A5" stroke-opacity=".45" stroke-width="1.8"/><line x1="260" y1="115" x2="506" y2="244" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/><line x1="710" y1="115" x2="694" y2="276" stroke="#dea584" stroke-opacity=".45" stroke-width="1.8"/><line x1="710" y1="115" x2="694" y2="276" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/><line x1="260" y1="115" x2="882" y2="244" stroke="#3572A5" stroke-opacity=".45" stroke-width="1.8"/><line x1="260" y1="115" x2="882" y2="244" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/><line x1="260" y1="115" x2="1070" y2="276" stroke="#3572A5" stroke-opacity=".45" stroke-width="1.8"/><line x1="260" y1="115" x2="1070" y2="276" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 24" class="sig"/>
+<g class="up"><rect x="196" y="93" width="128" height="44" rx="22" fill="var(--acc-fg)" stroke="#3572A5" stroke-width="2"/><circle cx="220" cy="115" r="6" fill="#3572A5"/><text x="234" y="120" class="m" font-size="14" font-weight="700" fill="#f1f1ec">Python</text></g><g class="up"><rect x="421" y="93" width="128" height="44" rx="22" fill="var(--acc-fg)" stroke="#A97BFF" stroke-width="2"/><circle cx="445" cy="115" r="6" fill="#A97BFF"/><text x="459" y="120" class="m" font-size="14" font-weight="700" fill="#f1f1ec">Kotlin</text></g><g class="up"><rect x="646" y="93" width="128" height="44" rx="22" fill="var(--acc-fg)" stroke="#dea584" stroke-width="2"/><circle cx="670" cy="115" r="6" fill="#dea584"/><text x="684" y="120" class="m" font-size="14" font-weight="700" fill="#f1f1ec">Rust</text></g>
+<g class="up" style="animation-delay:0.20s"><rect x="54" y="222" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/><circle cx="74" cy="244" r="5" fill="#3572A5"/><text x="86" y="249" class="m" font-size="13" font-weight="700" fill="var(--fg)">sagarhutagi</text></g><g class="up" style="animation-delay:0.26s"><rect x="242" y="254" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/><circle cx="262" cy="276" r="5" fill="#A97BFF"/><text x="274" y="281" class="m" font-size="13" font-weight="700" fill="var(--fg)">gimmewifi</text></g><g class="up" style="animation-delay:0.32s"><rect x="430" y="222" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/><circle cx="450" cy="244" r="5" fill="#3572A5"/><text x="462" y="249" class="m" font-size="13" font-weight="700" fill="var(--fg)">network-diag…</text></g><g class="up" style="animation-delay:0.38s"><rect x="618" y="254" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/><circle cx="638" cy="276" r="5" fill="#dea584"/><text x="650" y="281" class="m" font-size="13" font-weight="700" fill="var(--fg)">rust-portfol…</text></g><g class="up" style="animation-delay:0.44s"><rect x="806" y="222" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/><circle cx="826" cy="244" r="5" fill="#3572A5"/><text x="838" y="249" class="m" font-size="13" font-weight="700" fill="var(--fg)">wifiopt</text></g><g class="up" style="animation-delay:0.50s"><rect x="994" y="254" width="152" height="44" rx="12" fill="var(--tile)" stroke="var(--bd2)"/><circle cx="1014" cy="276" r="5" fill="#3572A5"/><text x="1026" y="281" class="m" font-size="13" font-weight="700" fill="var(--fg)">ruby</text></g>
+</svg>

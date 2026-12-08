@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="24-hour IST commit clock: Night Owl, peak window 23:00 to 01:00 IST.">
+<style>
+/*FONTS*/
+:root{
+  --bg:#0e0e11;--dot:#1e1e25;--bd:#26262d;--bd2:#2c2c34;--tile:#15151a;--term:#121217;
+  --fg:#f1f1ec;--sub:#b9b9c0;--mut:#9d9da5;--dim:#7f7f88;
+  --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+  --bar:#2e2e36;--track:#1d1d23;
+  --c0:#17171c;--c0t:#3a3a42;--c1:#3a380f;--c1t:#d8d39a;--c2:#6e6a12;--c2t:#f1f1ec;--c3:#b8b20c;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#fafaf7;--dot:#e5e5df;--bd:#d8d8d0;--bd2:#c8c8bf;--tile:#f0f0ea;--term:#ffffff;
+    --fg:#111114;--sub:#45454d;--mut:#5c5c66;--dim:#767680;
+    --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+    --bar:#d6d6ce;--track:#e4e4dc;
+    --c0:#ecece5;--c0t:#9a9aa2;--c1:#f5f0a6;--c1t:#4a4608;--c2:#ebe054;--c2t:#2e2b04;--c3:#dfd000;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+  }
+}
+.s{font-family:'SG',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.m{font-family:'JB',ui-monospace,SFMono-Regular,Menlo,monospace}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="340" rx="22" fill="var(--bg)"/><rect width="1200" height="340" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="339" rx="21.5" fill="none" stroke="var(--bd)"/>
+<text x="48" y="64" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="var(--fg)">Commit Clock</text>
+<text x="1152" y="62" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">IST (UTC+05:30)</text>
+<circle cx="228" cy="178" r="28" fill="none" stroke="var(--bd)" stroke-width="1"/><circle cx="228" cy="178" r="55" fill="none" stroke="var(--bd)" stroke-width="1"/><circle cx="228" cy="178" r="82" fill="none" stroke="var(--bd)" stroke-width="1"/><circle cx="228" cy="178" r="108" fill="none" stroke="var(--bd)" stroke-width="1"/><line x1="228.0" y1="150.0" x2="228.0" y2="112.4" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="235.2" y1="151.0" x2="236.3" y2="147.1" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="242.0" y1="153.8" x2="246.7" y2="145.6" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="247.8" y1="158.2" x2="251.1" y2="154.9" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="252.2" y1="164.0" x2="256.3" y2="161.6" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="255.0" y1="170.8" x2="258.9" y2="169.7" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="256.0" y1="178.0" x2="260.0" y2="178.0" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="255.0" y1="185.2" x2="268.7" y2="188.9" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="252.2" y1="192.0" x2="255.7" y2="194.0" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="247.8" y1="197.8" x2="250.6" y2="200.6" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="242.0" y1="202.2" x2="244.0" y2="205.7" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="235.2" y1="205.0" x2="237.7" y2="214.1" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="228.0" y1="206.0" x2="228.0" y2="271.9" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/><line x1="220.8" y1="205.0" x2="217.1" y2="218.7" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="214.0" y1="202.2" x2="199.9" y2="226.7" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="208.2" y1="197.8" x2="188.2" y2="217.8" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="203.8" y1="192.0" x2="146.7" y2="224.9" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/><line x1="201.0" y1="185.2" x2="178.2" y2="191.3" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="200.0" y1="178.0" x2="152.9" y2="178.0" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/><line x1="201.0" y1="170.8" x2="132.8" y2="152.5" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/><line x1="203.8" y1="164.0" x2="154.8" y2="135.8" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/><line x1="208.2" y1="158.2" x2="198.2" y2="148.2" stroke="var(--bd2)" stroke-width="4" stroke-linecap="round"/><line x1="214.0" y1="153.8" x2="178.7" y2="92.6" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/><line x1="220.8" y1="151.0" x2="200.0" y2="73.7" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/><text x="228" y="58" class="m" font-size="12" fill="var(--mut)" text-anchor="middle">00:00</text><text x="348" y="182" class="m" font-size="12" fill="var(--mut)" text-anchor="start">06:00</text><text x="228" y="306" class="m" font-size="12" fill="var(--mut)" text-anchor="middle">12:00</text><text x="108" y="182" class="m" font-size="12" fill="var(--mut)" text-anchor="end">18:00</text>
+<circle cx="228" cy="178" r="8" fill="var(--acc)"/>
+<g class="up" style="animation-delay:0.15s"><rect x="460" y="106" width="336" height="148" rx="16" fill="var(--acc)" stroke="var(--acc)"/><text x="482" y="140" class="m" font-size="13" font-weight="700" fill="var(--acc-sub)">PEAK WINDOW (IST)</text><text x="482" y="196" class="s" font-size="38" font-weight="800" letter-spacing="-1.2" fill="var(--acc-fg)">23:00 – 01:00</text><text x="482" y="232" class="m" font-size="13" fill="var(--acc-sub)">17 commits in peak hour</text></g><g class="up" style="animation-delay:0.25s"><rect x="816" y="106" width="336" height="148" rx="16" fill="var(--tile)" stroke="var(--bd)"/><text x="838" y="140" class="m" font-size="13" font-weight="700" fill="var(--mut)">CODING RHYTHM</text><text x="838" y="196" class="s" font-size="38" font-weight="800" letter-spacing="-1.2" fill="var(--fg)">Night Owl</text><text x="838" y="232" class="m" font-size="13" fill="var(--mut)">137 recent commits sampled</text></g>
+<text x="460" y="290" class="m" font-size="13" fill="var(--dim)">24h radial distribution across recent public commits</text>
+</svg>

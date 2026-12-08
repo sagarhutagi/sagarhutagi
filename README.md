@@ -17,10 +17,14 @@
 
 <img src="img/langs.svg" width="100%" alt="Top languages across public repositories">
 <img src="img/radar.svg" width="100%" alt="Skill radar across AI & ML, Web & WASM, Systems, and Creative Tech">
+<img src="img/graph.svg" width="100%" alt="Repository to language constellation graph">
 <a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/site.svg" width="100%" alt="Featured projects on sagarhutagi.tech"></a>
+<img src="img/rhythm.svg" width="100%" alt="24-hour IST commit clock">
+<img src="img/dna.svg" width="100%" alt="Generative Commit DNA waveform">
 <img src="img/heatmap.svg" width="100%" alt="Contributions per day, last 6 months">
 <img src="img/months.svg" width="100%" alt="Contributions per month, last 12 months">
-<img src="img/terminal.svg" width="100%" alt="whoami, stack, and education">
+<img src="img/terminal.svg" width="100%" alt="whoami, stack, live git log, and SHA256 randomart">
+<a href="https://sagarhutagi.tech/project/black-hole" target="_blank" rel="noopener noreferrer"><img src="img/blackhole.svg" width="100%" alt="Event Horizon — Black Hole accretion disk"></a>
 
 <a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/banner.svg" width="100%" alt="PES University Bangalore — Open to full-stack, AI & ML, and creative tech collaborations"></a>
 
