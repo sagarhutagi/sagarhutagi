@@ -8,6 +8,7 @@
 </p>
 
 <img src="img/stats.svg" width="100%" alt="My GitHub numbers">
+<a href="https://github.com/sagarhutagi?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="img/now.svg" width="100%" alt="Currently shipping"></a>
 
 <p>
   <a href="https://linkedin.com/in/sagarhutagi" target="_blank" rel="noopener noreferrer"><img src="img/follow-li.svg" width="49%" alt="LinkedIn, follow"></a>
@@ -15,6 +16,7 @@
 </p>
 
 <img src="img/langs.svg" width="100%" alt="Top languages across public repositories">
+<img src="img/radar.svg" width="100%" alt="Skill radar across AI & ML, Web & WASM, Systems, and Creative Tech">
 <a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/site.svg" width="100%" alt="Featured projects on sagarhutagi.tech"></a>
 <img src="img/heatmap.svg" width="100%" alt="Contributions per day, last 6 months">
 <img src="img/months.svg" width="100%" alt="Contributions per month, last 12 months">

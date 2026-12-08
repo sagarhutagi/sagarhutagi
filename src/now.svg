@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156" role="img" aria-label="Currently shipping in gimmewifi: Update README build instructions for Avalonia desktop app (d80cba3) on 2026-12-04.">
+<style>
+/*FONTS*/
+:root{
+  --bg:#0e0e11;--dot:#1e1e25;--bd:#26262d;--bd2:#2c2c34;--tile:#15151a;--term:#121217;
+  --fg:#f1f1ec;--sub:#b9b9c0;--mut:#9d9da5;--dim:#7f7f88;
+  --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+  --bar:#2e2e36;--track:#1d1d23;
+  --c0:#17171c;--c0t:#3a3a42;--c1:#3a380f;--c1t:#d8d39a;--c2:#6e6a12;--c2t:#f1f1ec;--c3:#b8b20c;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#fafaf7;--dot:#e5e5df;--bd:#d8d8d0;--bd2:#c8c8bf;--tile:#f0f0ea;--term:#ffffff;
+    --fg:#111114;--sub:#45454d;--mut:#5c5c66;--dim:#767680;
+    --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+    --bar:#d6d6ce;--track:#e4e4dc;
+    --c0:#ecece5;--c0t:#9a9aa2;--c1:#f5f0a6;--c1t:#4a4608;--c2:#ebe054;--c2t:#2e2b04;--c3:#dfd000;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+  }
+}
+.s{font-family:'SG',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.m{font-family:'JB',ui-monospace,SFMono-Regular,Menlo,monospace}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.blink{animation:bl 1.8s ease-in-out infinite}@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="156" rx="22" fill="var(--bg)"/><rect width="1200" height="156" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="155" rx="21.5" fill="none" stroke="var(--bd)"/>
+<circle cx="58" cy="48" r="6" fill="var(--acc)" class="blink"/>
+<text x="74" y="53" class="m up" font-size="14" font-weight="700" fill="var(--mut)" letter-spacing=".5">CURRENTLY SHIPPING</text>
+<text x="1152" y="53" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">d80cba3 · 2026-12-04</text>
+<text x="48" y="102" class="s up" font-size="30" font-weight="800" letter-spacing="-0.8" fill="var(--fg)" style="animation-delay:.1s">gimmewifi<tspan class="m" font-size="18" font-weight="400" fill="var(--mut)" dx="16">Update README build instructions for Avalonia desktop…</tspan></text>
+<g class="up" style="animation-delay:.2s"><rect x="1038" y="76" width="114" height="36" rx="10" fill="var(--tile)" stroke="var(--bd2)"/><text x="1095" y="99" class="m" font-size="14" font-weight="700" fill="var(--acc)" text-anchor="middle">repo →</text></g>
+</svg>

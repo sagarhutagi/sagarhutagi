@@ -93,17 +93,32 @@ for i, (t, hot) in enumerate(chips):
     )
     x += cw + 12
 
+# Animated geometric wireframe + neural-net motif behind the hero logo
+HERO_WIRE = '''<g transform="translate(108,150)" opacity=".55">
+  <g class="spin">
+    <polygon points="0,-92 80,-46 80,46 0,92 -80,46 -80,-46" fill="none" stroke="var(--bd2)" stroke-width="1.2"/>
+    <polygon points="0,-64 55,-32 55,32 0,64 -55,32 -55,-32" fill="none" stroke="var(--bd)" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="0" y1="-92" x2="0" y2="92" stroke="var(--bd)" stroke-width="1"/>
+    <line x1="-80" y1="-46" x2="80" y2="46" stroke="var(--bd)" stroke-width="1"/>
+    <line x1="80" y1="-46" x2="-80" y2="46" stroke="var(--bd)" stroke-width="1"/>
+    <circle cx="0" cy="-92" r="3" fill="var(--acc)" class="pulse"/>
+    <circle cx="80" cy="46" r="3" fill="var(--acc)" class="pulse" style="animation-delay:.8s"/>
+    <circle cx="-80" cy="46" r="3" fill="var(--bd2)"/>
+  </g>
+</g>'''
+
 w(
     'hero',
     HEAD.format(
         w=1200,
         h=300,
         a=esc("Hi, I'm Sagar. CS (AI & ML) undergrad at PES University. I build full-stack, systems & creative tech."),
-        css='.st{transform-box:fill-box;transform-origin:center;animation:st .6s cubic-bezier(.34,1.56,.64,1) .7s both}@keyframes st{from{opacity:0;transform:rotate(-14deg) scale(.6)}}',
+        css='.st{transform-box:fill-box;transform-origin:center;animation:st .6s cubic-bezier(.34,1.56,.64,1) .7s both}@keyframes st{from{opacity:0;transform:rotate(-14deg) scale(.6)}}.spin{transform-box:fill-box;transform-origin:center;animation:sp 48s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.pulse{animation:pu 2.4s ease-in-out infinite}@keyframes pu{0%,100%{opacity:.4}50%{opacity:1}}',
     )
     + DOTS
     + card(1200, 300)
     + f'''
+{HERO_WIRE}
 <g class="up" transform="translate(40,92) scale(.42)">{SITE_LOGO}</g>
 <text x="206" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="var(--fg)" style="animation-delay:.1s">Hi, I'm</text>
 <rect x="410" y="60" width="204" height="76" rx="12" fill="var(--acc)" class="up" style="animation-delay:.2s"/>
@@ -216,9 +231,19 @@ q = '''{
         weeks{ contributionDays{ date contributionCount } }
       }
     }
-    repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
+    repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC, orderBy:{field:PUSHED_AT, direction:DESC}){
       nodes{
         name
+        pushedAt
+        defaultBranchRef{
+          target{
+            ... on Commit{
+              messageHeadline
+              committedDate
+              oid
+            }
+          }
+        }
         languages(first:10, orderBy:{field:SIZE, direction:DESC}){
           edges{ size node{ name color } }
         }
@@ -551,4 +576,96 @@ w(
 </svg>''',
 )
 
-print('drawn', today, '| last year:', cal['totalContributions'], '| top month:', full[bk], '| streak:', cur_streak, 'best:', best_streak, '| gh followers:', gh_followers, '| langs:', len(top_langs), '| site projects:', len(projects))
+# ---- item 2: "Currently Shipping" live commit card (now.svg) ----
+latest_repo = None
+for r in user_data['repositories']['nodes']:
+    ref = r.get('defaultBranchRef') or {}
+    tgt = ref.get('target') or {}
+    msg = tgt.get('messageHeadline') or ''
+    if msg and msg != 'Redraw cards' and r['name'] != LOGIN:
+        latest_repo = (r['name'], msg, tgt.get('oid', '')[:7], (tgt.get('committedDate') or '')[:10])
+        break
+if not latest_repo and user_data['repositories']['nodes']:
+    r = user_data['repositories']['nodes'][0]
+    tgt = (r.get('defaultBranchRef') or {}).get('target') or {}
+    latest_repo = (r['name'], tgt.get('messageHeadline', 'Shipping code'), tgt.get('oid', '')[:7], (tgt.get('committedDate') or '')[:10])
+
+r_name, r_msg, r_sha, r_date = latest_repo or ('sagarhutagi', 'Building full-stack & creative tech', 'main', str(today))
+w(
+    'now',
+    HEAD.format(
+        w=1200,
+        h=156,
+        a=esc(f'Currently shipping in {r_name}: {r_msg} ({r_sha}) on {r_date}.'),
+        css='.blink{animation:bl 1.8s ease-in-out infinite}@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}',
+    )
+    + DOTS
+    + card(1200, 156)
+    + f'''
+<circle cx="58" cy="48" r="6" fill="var(--acc)" class="blink"/>
+<text x="74" y="53" class="m up" font-size="14" font-weight="700" fill="var(--mut)" letter-spacing=".5">CURRENTLY SHIPPING</text>
+<text x="1152" y="53" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">{esc(r_sha)} · {esc(r_date)}</text>
+<text x="48" y="102" class="s up" font-size="30" font-weight="800" letter-spacing="-0.8" fill="var(--fg)" style="animation-delay:.1s">{esc(trunc(r_name, 26))}<tspan class="m" font-size="18" font-weight="400" fill="var(--mut)" dx="16">{esc(trunc(r_msg, 54))}</tspan></text>
+<g class="up" style="animation-delay:.2s"><rect x="1038" y="76" width="114" height="36" rx="10" fill="var(--tile)" stroke="var(--bd2)"/><text x="1095" y="99" class="m" font-size="14" font-weight="700" fill="var(--acc)" text-anchor="middle">repo →</text></g>
+</svg>''',
+)
+
+# ---- item 4: 4-axis skill radar (radar.svg) ----
+cx, cy, R = 228, 178, 102
+rings = ''.join(
+    f'<polygon points="{cx},{cy-r} {cx+r},{cy} {cx},{cy+r} {cx-r},{cy}" fill="none" stroke="var(--bd)" stroke-width="1"/>'
+    for r in (34, 68, 102)
+)
+axes = (
+    f'<line x1="{cx}" y1="{cy-R}" x2="{cx}" y2="{cy+R}" stroke="var(--bd)" stroke-width="1"/>'
+    f'<line x1="{cx-R}" y1="{cy}" x2="{cx+R}" y2="{cy}" stroke="var(--bd)" stroke-width="1"/>'
+)
+# Scores: AI & ML=0.88, Web=0.90, Creative=0.82, Systems=0.86
+pts = [(cx, cy - int(R * 0.88)), (cx + int(R * 0.90), cy), (cx, cy + int(R * 0.82)), (cx - int(R * 0.86), cy)]
+poly_pts = ' '.join(f'{px},{py}' for px, py in pts)
+dots_svg = ''.join(f'<circle cx="{px}" cy="{py}" r="5" fill="var(--acc)"/>' for px, py in pts)
+
+pillars = [
+    ('AI &amp; ML', 'Python · Local LLMs (Ollama) · PyTorch', 'top'),
+    ('Web &amp; WASM', 'MERN Stack · TypeScript · Rust WASM', 'right'),
+    ('Systems', 'Rust · C++ · Linux · Docker · Tor/PGP', 'left'),
+    ('Creative Tech', 'Blender · Unity · Unreal · Premiere Pro', 'bottom'),
+]
+ptiles = []
+for i, (ptitle, psub, _) in enumerate(pillars):
+    px = 456 + (i % 2) * 356
+    py = 104 + (i // 2) * 108
+    ptiles.append(
+        f'<g class="up" style="animation-delay:{.15 + i*.08:.2f}s">'
+        f'<rect x="{px}" y="{py}" width="340" height="92" rx="14" fill="var(--tile)" stroke="var(--bd)"/>'
+        f'<circle cx="{px + 22}" cy="{py + 32}" r="5" fill="var(--acc)"/>'
+        f'<text x="{px + 36}" y="{py + 38}" class="s" font-size="20" font-weight="800" fill="var(--fg)">{ptitle}</text>'
+        f'<text x="{px + 22}" y="{py + 66}" class="m" font-size="12" fill="var(--mut)">{esc(psub)}</text>'
+        f'</g>'
+    )
+
+w(
+    'radar',
+    HEAD.format(
+        w=1200,
+        h=340,
+        a=esc('Skill radar across AI & ML, Web & WASM, Systems, and Creative Tech.'),
+        css='',
+    )
+    + DOTS
+    + card(1200, 340)
+    + f'''
+<text x="48" y="64" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="var(--fg)">Skill Radar</text>
+<text x="1152" y="62" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">4 core pillars</text>
+{rings}{axes}
+<polygon points="{poly_pts}" fill="var(--acc)" fill-opacity=".18" stroke="var(--acc)" stroke-width="2.5" class="up"/>
+{dots_svg}
+<text x="{cx}" y="{cy-R-14}" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="middle">AI &amp; ML</text>
+<text x="{cx+R+14}" y="{cy+4}" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="start">WEB</text>
+<text x="{cx}" y="{cy+R+24}" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="middle">CREATIVE</text>
+<text x="{cx-R-14}" y="{cy+4}" class="m" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="end">SYSTEMS</text>
+{''.join(ptiles)}
+</svg>''',
+)
+
+print('drawn', today, '| last year:', cal['totalContributions'], '| top month:', full[bk], '| streak:', cur_streak, 'best:', best_streak, '| gh followers:', gh_followers, '| langs:', len(top_langs), '| site projects:', len(projects), '| now:', r_name)
