@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Writings on sagarhutagi.tech: My First FOSS Event: IndiaFOSS ‘26">
+<style>
+/*FONTS*/
+:root{
+  --bg:#0e0e11;--dot:#1e1e25;--bd:#26262d;--bd2:#2c2c34;--tile:#15151a;--term:#121217;
+  --fg:#f1f1ec;--sub:#b9b9c0;--mut:#9d9da5;--dim:#7f7f88;
+  --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+  --bar:#2e2e36;--track:#1d1d23;
+  --c0:#17171c;--c0t:#3a3a42;--c1:#3a380f;--c1t:#d8d39a;--c2:#6e6a12;--c2t:#f1f1ec;--c3:#b8b20c;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#fafaf7;--dot:#e5e5df;--bd:#d8d8d0;--bd2:#c8c8bf;--tile:#f0f0ea;--term:#ffffff;
+    --fg:#111114;--sub:#45454d;--mut:#5c5c66;--dim:#767680;
+    --acc:#fff500;--acc-fg:#0e0e11;--acc-sub:#3d3b12;
+    --bar:#d6d6ce;--track:#e4e4dc;
+    --c0:#ecece5;--c0t:#9a9aa2;--c1:#f5f0a6;--c1t:#4a4608;--c2:#ebe054;--c2t:#2e2b04;--c3:#dfd000;--c3t:#0e0e11;--c4:#fff500;--c4t:#0e0e11;
+  }
+}
+.s{font-family:'SG',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.m{font-family:'JB',ui-monospace,SFMono-Regular,Menlo,monospace}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="300" rx="22" fill="var(--bg)"/><rect width="1200" height="300" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="299" rx="21.5" fill="none" stroke="var(--bd)"/>
+<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="var(--fg)">Writings on <tspan fill="var(--acc)">sagarhutagi.tech</tspan></text>
+<text x="1152" y="70" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">synced live</text>
+<g class="up" style="animation-delay:.15s"><rect x="48" y="104" width="1104" height="164" rx="16" fill="var(--tile)" stroke="var(--bd)"/><circle cx="74" cy="138" r="5" fill="var(--acc)"/><text x="90" y="145" class="s" font-size="24" font-weight="800" fill="var(--fg)">My First FOSS Event: IndiaFOSS ‘26</text><text x="1126" y="143" class="m" font-size="13" fill="var(--dim)" text-anchor="end">Oct 2, 2026 · 3 min read</text><text x="72" y="176" class="m" font-size="14" fill="var(--sub)">Reflections on attending IndiaFOSS &#x27;26 at NIMHANS Convention Centre: open-source hardware AES</text><text x="72" y="198" class="m" font-size="14" fill="var(--sub)">hacks, side-channel key extraction with ChipWhisperer, and meeting Kailash Nadh.</text><rect x="72" y="220" width="57" height="28" rx="14" fill="var(--bg)" stroke="var(--bd2)"/><text x="84" y="239" class="m" font-size="12" fill="var(--mut)">FOSS</text><rect x="139" y="220" width="65" height="28" rx="14" fill="var(--bg)" stroke="var(--bd2)"/><text x="151" y="239" class="m" font-size="12" fill="var(--mut)">Linux</text><rect x="214" y="220" width="163" height="28" rx="14" fill="var(--bg)" stroke="var(--bd2)"/><text x="226" y="239" class="m" font-size="12" fill="var(--mut)">Hardware Security</text><rect x="387" y="220" width="98" height="28" rx="14" fill="var(--bg)" stroke="var(--bd2)"/><text x="399" y="239" class="m" font-size="12" fill="var(--mut)">Community</text><rect x="1024" y="216" width="104" height="32" rx="10" fill="var(--acc)"/><text x="1076" y="237" class="m" font-size="14" font-weight="700" fill="var(--acc-fg)" text-anchor="middle">read →</text></g>
+</svg>
