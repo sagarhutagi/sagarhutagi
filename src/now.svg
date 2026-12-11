@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156" role="img" aria-label="Currently shipping in gimmewifi: Update README build instructions for Avalonia desktop app (d80cba3) on 2026-12-04.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156" role="img" aria-label="Currently shipping in rust-portfolio: Add watching series/movies to intro (8e078f1) on 2026-12-11.">
 <style>
 /*FONTS*/
 :root{
@@ -27,7 +27,7 @@
 <defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="156" rx="22" fill="var(--bg)"/><rect width="1200" height="156" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="155" rx="21.5" fill="none" stroke="var(--bd)"/>
 <circle cx="58" cy="48" r="6" fill="var(--acc)" class="blink"/>
 <text x="74" y="53" class="m up" font-size="14" font-weight="700" fill="var(--mut)" letter-spacing=".5">CURRENTLY SHIPPING</text>
-<text x="1152" y="53" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">d80cba3 · 2026-12-04</text>
-<text x="48" y="102" class="s up" font-size="30" font-weight="800" letter-spacing="-0.8" fill="var(--fg)" style="animation-delay:.1s">gimmewifi<tspan class="m" font-size="18" font-weight="400" fill="var(--mut)" dx="16">Update README build instructions for Avalonia desktop…</tspan></text>
+<text x="1152" y="53" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">8e078f1 · 2026-12-11</text>
+<text x="48" y="102" class="s up" font-size="30" font-weight="800" letter-spacing="-0.8" fill="var(--fg)" style="animation-delay:.1s">rust-portfolio<tspan class="m" font-size="18" font-weight="400" fill="var(--mut)" dx="16">Add watching series/movies to intro</tspan></text>
 <g class="up" style="animation-delay:.2s"><rect x="1038" y="76" width="114" height="36" rx="10" fill="var(--tile)" stroke="var(--bd2)"/><text x="1095" y="99" class="m" font-size="14" font-weight="700" fill="var(--acc)" text-anchor="middle">repo →</text></g>
 </svg>
