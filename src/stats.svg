@@ -26,7 +26,7 @@
 </style>
 <defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="1200" height="316" rx="22" fill="var(--bg)"/><rect width="1200" height="316" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="315" rx="21.5" fill="none" stroke="var(--bd)"/>
 <text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="var(--fg)">On GitHub</text>
-<text x="1152" y="70" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">redrawn every night · 11 Dec 2026</text>
+<text x="1152" y="70" class="m up" font-size="14" fill="var(--dim)" text-anchor="end">redrawn every night · 12 Dec 2026</text>
 <g class="up" style="animation-delay:0.15s"><rect x="48" y="108" width="264" height="168" rx="16" fill="var(--acc)" stroke="var(--acc)"/>
 <text x="70" y="180" class="s" font-size="60" font-weight="800" letter-spacing="-2.2" fill="var(--acc-fg)">407</text>
 <text x="70" y="218" class="m" font-size="14" fill="var(--acc-sub)">contributions in</text><text x="70" y="240" class="m" font-size="14" fill="var(--acc-sub)">the last year</text></g><g class="up" style="animation-delay:0.25s"><rect x="328" y="108" width="264" height="168" rx="16" fill="var(--tile)" stroke="var(--bd)"/>
