@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 230" width="580" height="230" role="img" aria-label="17 followers on GitHub, goal 100. Follow.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 230" width="580" height="230" role="img" aria-label="16 followers on GitHub, goal 100. Follow.">
 <style>
 /*FONTS*/
 :root{
@@ -26,8 +26,8 @@
 </style>
 <defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--dot)"/></pattern></defs><rect width="580" height="230" rx="22" fill="var(--bg)"/><rect width="580" height="230" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="579" height="229" rx="21.5" fill="none" stroke="var(--bd)"/>
 <text x="48" y="60" class="m up" font-size="14" font-weight="600" fill="var(--mut)" letter-spacing=".5">GITHUB  @SAGARHUTAGI</text>
-<text x="46" y="128" class="s up" font-size="64" font-weight="800" letter-spacing="-2.4" fill="var(--fg)" style="animation-delay:.1s">17<tspan class="m" font-size="18" font-weight="400" letter-spacing="0" fill="var(--mut)" dx="14">followers</tspan></text>
-<rect x="48" y="152" width="484" height="10" rx="5" fill="var(--track)"/><rect x="48" y="152" width="82.3" height="10" rx="5" fill="var(--acc)" class="bar"/>
-<text x="48" y="194" class="m" font-size="14" fill="var(--dim)">17% of 100 goal</text>
+<text x="46" y="128" class="s up" font-size="64" font-weight="800" letter-spacing="-2.4" fill="var(--fg)" style="animation-delay:.1s">16<tspan class="m" font-size="18" font-weight="400" letter-spacing="0" fill="var(--mut)" dx="14">followers</tspan></text>
+<rect x="48" y="152" width="484" height="10" rx="5" fill="var(--track)"/><rect x="48" y="152" width="77.4" height="10" rx="5" fill="var(--acc)" class="bar"/>
+<text x="48" y="194" class="m" font-size="14" fill="var(--dim)">16% of 100 goal</text>
 <g class="up" style="animation-delay:.5s"><rect x="420" y="40" width="112" height="36" rx="10" fill="var(--acc)"/><text x="476" y="64" class="m" font-size="15" font-weight="700" fill="var(--acc-fg)" text-anchor="middle">follow →</text></g>
 </svg>
