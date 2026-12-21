@@ -12,28 +12,33 @@
 
 <table>
 <tr>
-<td valign="top" width="52%">
+<td valign="top" width="50%">
 
 ### Recent PRs
-<p><a href="https://github.com/uutils/coreutils/pull/17672" target="_blank" rel="noopener noreferrer">uutils/coreutils</a> — sync: continue syncing remaining operands after an error <sub><code>open</code></sub></p>
-<p><a href="https://github.com/is-a-dev/register/pull/49866" target="_blank" rel="noopener noreferrer">is-a-dev/register</a> — Add Vercel verification for sagarhutagi.is-a.dev <sub><code>merged</code></sub></p>
-<p><a href="https://github.com/achar-pranav/captive-bypass/pull/17" target="_blank" rel="noopener noreferrer">captive-bypass</a> — 3 Hrs -&gt; 30 Mins <sub><code>merged</code></sub></p>
-<p><a href="https://github.com/The-Embrione-Website/embrione-pes/pull/23" target="_blank" rel="noopener noreferrer">embrione-pes</a> — Redesigned FAQ&#x27;s, Event Location and Footer Components <sub><code>merged</code></sub></p>
 
-<sub><a href="https://github.com/sagarhutagi?tab=overview" target="_blank" rel="noopener noreferrer">More activity →</a></sub>
+- [uutils/coreutils](https://github.com/uutils/coreutils/pull/17672) — sync: continue syncing remaining operands after an error `open`
+- [is-a-dev/register](https://github.com/is-a-dev/register/pull/49866) — Add Vercel verification for sagarhutagi.is-a.dev `merged`
+- [captive-bypass](https://github.com/achar-pranav/captive-bypass/pull/17) — 3 Hrs → 30 Mins `merged`
+- [embrione-pes](https://github.com/The-Embrione-Website/embrione-pes/pull/23) — Redesigned FAQ's, Event Location and Footer Components `merged`
+
+[More activity →](https://github.com/sagarhutagi?tab=overview)
 
 </td>
-<td valign="top" width="48%">
+<td valign="top" width="50%">
 
 ### Writing
-<p><a href="https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26" target="_blank" rel="noopener noreferrer">My first FOSS event: IndiaFOSS &#x27;26</a> <sub>· Oct 2, 2026</sub></p>
 
-<sub><a href="https://sagarhutagi.tech/writing" target="_blank" rel="noopener noreferrer">More on sagarhutagi.tech →</a></sub>
+- [My first FOSS event: IndiaFOSS '26](https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26) · *Oct 2, 2026*
+
+[More on sagarhutagi.tech →](https://sagarhutagi.tech/writing)
 
 ### Focus
-<pre>systems  Rust · Linux · C++
+
+```text
+systems  Rust · Linux · C++
 web      TypeScript · React · WASM
-ai       Python · PyTorch · Local LLMs</pre>
+ai       Python · PyTorch · Local LLMs
+```
 
 </td>
 </tr>

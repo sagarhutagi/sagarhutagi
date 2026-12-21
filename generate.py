@@ -282,24 +282,23 @@ def build_readme(prs, writings):
     for pr in prs:
         repo = pr["repository"]["nameWithOwner"]
         short_repo = repo.split("/")[1] if repo.startswith(("The-Embrione-Website/", "achar-pranav/")) else repo
-        title = html.escape(pr["title"].strip())
+        title = pr["title"].strip().replace("->", "→")
         if len(title) > 68:
             title = title[:67].rstrip() + "…"
         state = pr["state"].lower()
         pr_lines.append(
-            f'<p><a href="{pr["url"]}" target="_blank" rel="noopener noreferrer">{html.escape(short_repo)}</a>'
-            f" — {title} <sub><code>{state}</code></sub></p>"
+            f'- [{short_repo}]({pr["url"]}) — {title} `{state}`'
         )
 
     writing_lines = []
     for w in writings:
-        date_bit = f' <sub>· {html.escape(w["date"])}</sub>' if w["date"] else ""
+        date_bit = f' · *{w["date"]}*' if w["date"] else ""
         writing_lines.append(
-            f'<p><a href="{w["url"]}" target="_blank" rel="noopener noreferrer">{html.escape(w["title"])}</a>{date_bit}</p>'
+            f'- [{w["title"]}]({w["url"]}){date_bit}'
         )
 
-    pr_html = "\n".join(pr_lines) or "<p>No recent external PRs.</p>"
-    writing_html = "\n".join(writing_lines)
+    pr_md = "\n".join(pr_lines) or "- No recent external PRs."
+    writing_md = "\n".join(writing_lines)
 
     return f"""<a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/header.svg" width="100%" alt="Sagar Hutagi — contribution activity waveform"></a>
 
@@ -315,25 +314,30 @@ def build_readme(prs, writings):
 
 <table>
 <tr>
-<td valign="top" width="52%">
+<td valign="top" width="50%">
 
 ### Recent PRs
-{pr_html}
 
-<sub><a href="https://github.com/sagarhutagi?tab=overview" target="_blank" rel="noopener noreferrer">More activity →</a></sub>
+{pr_md}
+
+[More activity →](https://github.com/sagarhutagi?tab=overview)
 
 </td>
-<td valign="top" width="48%">
+<td valign="top" width="50%">
 
 ### Writing
-{writing_html}
 
-<sub><a href="https://sagarhutagi.tech/writing" target="_blank" rel="noopener noreferrer">More on sagarhutagi.tech →</a></sub>
+{writing_md}
+
+[More on sagarhutagi.tech →](https://sagarhutagi.tech/writing)
 
 ### Focus
-<pre>systems  Rust · Linux · C++
+
+```text
+systems  Rust · Linux · C++
 web      TypeScript · React · WASM
-ai       Python · PyTorch · Local LLMs</pre>
+ai       Python · PyTorch · Local LLMs
+```
 
 </td>
 </tr>
