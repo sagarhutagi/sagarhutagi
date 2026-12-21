@@ -152,8 +152,8 @@ def build_svg(days, total_contribs):
     total_w = 776.0
     step = total_w / n_bars
     bar_w = step - 2.6
-    mid_y = 102.0
-    max_h = 64.0
+    mid_y = 106.0
+    max_h = 58.0
 
     rects = []
     for i, (_, count) in enumerate(buckets):
@@ -189,11 +189,11 @@ def build_svg(days, total_contribs):
             lx = start_x + i * step
             if lx - last_x >= 44 and lx <= start_x + total_w - 22:
                 month_labels.append(
-                    f'<text x="{lx:.1f}" y="152" class="m mut">{month_names[d.month - 1]}</text>'
+                    f'<text x="{lx:.1f}" y="156" class="m mut">{month_names[d.month - 1]}</text>'
                 )
                 last_x = lx
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 168" width="832" height="168" role="img" aria-label="Sagar Hutagi — {total_contribs} contributions in the last 12 months">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 184" width="832" height="184" role="img" aria-label="Sagar Hutagi — {total_contribs} contributions in the last 12 months">
 <style>
   :root {{
     --bg: #0d1117;
@@ -235,19 +235,19 @@ def build_svg(days, total_contribs):
   .b3 {{ fill: var(--c3); }}
   .b4 {{ fill: var(--c4); }}
 </style>
-<rect x="0.5" y="0.5" width="831" height="167" rx="6" fill="var(--bg)" stroke="var(--bd)"/>
-<g transform="translate(28, 18) scale(0.125)">
+<rect x="0.5" y="0.5" width="831" height="183" rx="6" fill="var(--bg)" stroke="var(--bd)"/>
+<g transform="translate(28, 28) scale(0.12)">
   <path fill-rule="evenodd" fill="var(--fg)" d="{SITE_LOGO}"/>
 </g>
-<text x="80" y="45" class="s fg" font-size="26" font-weight="800" letter-spacing="-0.8">Sagar Hutagi<tspan class="acc">.</tspan></text>
-<text x="804" y="34" text-anchor="end" class="m sub">{total_contribs:,} contributions · last 12 months</text>
-<text x="723" y="50" text-anchor="end" class="m mut">bar height = commits · quiet</text>
-<rect x="729" y="43" width="6" height="6" rx="1" class="b0" stroke="var(--bd)" stroke-width="0.6"/>
-<rect x="738" y="43" width="6" height="6" rx="1" class="b1"/>
-<rect x="747" y="43" width="6" height="6" rx="1" class="b2"/>
-<rect x="756" y="43" width="6" height="6" rx="1" class="b3"/>
-<rect x="765" y="43" width="6" height="6" rx="1" class="b4"/>
-<text x="804" y="50" text-anchor="end" class="m mut">busy</text>
+<text x="78" y="53" class="s fg" font-size="26" font-weight="800" letter-spacing="-0.8">Sagar Hutagi<tspan class="acc">.</tspan></text>
+<text x="804" y="40" text-anchor="end" class="m sub">{total_contribs:,} contributions · last 12 months</text>
+<text x="723" y="56" text-anchor="end" class="m mut">bar height = commits · quiet</text>
+<rect x="729" y="49" width="6" height="6" rx="1" class="b0" stroke="var(--bd)" stroke-width="0.6"/>
+<rect x="738" y="49" width="6" height="6" rx="1" class="b1"/>
+<rect x="747" y="49" width="6" height="6" rx="1" class="b2"/>
+<rect x="756" y="49" width="6" height="6" rx="1" class="b3"/>
+<rect x="765" y="49" width="6" height="6" rx="1" class="b4"/>
+<text x="804" y="56" text-anchor="end" class="m mut">busy</text>
 {"".join(rects)}
 {"".join(month_labels)}
 </svg>
