@@ -34,11 +34,9 @@
 
 ### Focus
 
-```text
-systems  Rust · Linux · C++
-web      TypeScript · React · WASM
-ai       Python · PyTorch · Local LLMs
-```
+- **systems** — Rust · Linux · C++
+- **web** — TypeScript · React · WASM
+- **ai** — Python · PyTorch · Local LLMs
 
 </td>
 </tr>
