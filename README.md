@@ -1,27 +1,42 @@
-<a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/hero.svg" width="100%" alt="Hi, I'm Sagar. CS (AI & ML) undergrad at PES University. I build full-stack, systems & creative tech."></a>
+<a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/header.svg" width="100%" alt="Sagar Hutagi — contribution activity waveform"></a>
 
 <p align="center">
-  <a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/btn-site.svg" height="40" alt="sagarhutagi.tech"></a>
-  <a href="https://linkedin.com/in/sagarhutagi" target="_blank" rel="noopener noreferrer"><img src="img/btn-linkedin.svg" height="40" alt="LinkedIn @sagarhutagi"></a>
-  <a href="https://github.com/sagarhutagi" target="_blank" rel="noopener noreferrer"><img src="img/btn-github.svg" height="40" alt="GitHub @sagarhutagi"></a>
-  <a href="mailto:sagarmh6364@gmail.com" target="_blank" rel="noopener noreferrer"><img src="img/btn-email.svg" height="40" alt="Email sagarmh6364@gmail.com"></a>
+  <samp>
+    <a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer">site</a> ·
+    <a href="https://sagarhutagi.tech/projects" target="_blank" rel="noopener noreferrer">projects</a> ·
+    <a href="https://sagarhutagi.tech/writing" target="_blank" rel="noopener noreferrer">writing</a> ·
+    <a href="https://linkedin.com/in/sagarhutagi" target="_blank" rel="noopener noreferrer">linkedin</a> ·
+    <a href="mailto:sagarmh6364@gmail.com" target="_blank" rel="noopener noreferrer">email</a>
+  </samp>
 </p>
 
-<img src="img/stats.svg" width="100%" alt="My GitHub numbers">
-<a href="https://github.com/sagarhutagi?tab=repositories" target="_blank" rel="noopener noreferrer"><img src="img/now.svg" width="100%" alt="Currently shipping"></a>
+<table>
+<tr>
+<td valign="top" width="52%">
 
-<p>
-  <a href="https://linkedin.com/in/sagarhutagi" target="_blank" rel="noopener noreferrer"><img src="img/follow-li.svg" width="49%" alt="LinkedIn, follow"></a>
-  <a href="https://github.com/sagarhutagi" target="_blank" rel="noopener noreferrer"><img src="img/follow-gh.svg" width="49%" alt="GitHub followers, follow"></a>
-</p>
+### Recent PRs
+<p><a href="https://github.com/uutils/coreutils/pull/17672" target="_blank" rel="noopener noreferrer">uutils/coreutils</a> — sync: continue syncing remaining operands after an error <sub><code>open</code></sub></p>
+<p><a href="https://github.com/is-a-dev/register/pull/49866" target="_blank" rel="noopener noreferrer">is-a-dev/register</a> — Add Vercel verification for sagarhutagi.is-a.dev <sub><code>merged</code></sub></p>
+<p><a href="https://github.com/achar-pranav/captive-bypass/pull/17" target="_blank" rel="noopener noreferrer">captive-bypass</a> — 3 Hrs -&gt; 30 Mins <sub><code>merged</code></sub></p>
+<p><a href="https://github.com/The-Embrione-Website/embrione-pes/pull/23" target="_blank" rel="noopener noreferrer">embrione-pes</a> — Redesigned FAQ&#x27;s, Event Location and Footer Components <sub><code>merged</code></sub></p>
 
-<img src="img/langs.svg" width="100%" alt="Top languages across public repositories">
-<img src="img/radar.svg" width="100%" alt="Skill radar across AI & ML, Web & WASM, Systems, and Creative Tech">
-<a href="https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26" target="_blank" rel="noopener noreferrer"><img src="img/writings.svg" width="100%" alt="Writings on sagarhutagi.tech"></a>
-<img src="img/heatmap.svg" width="100%" alt="Contributions per day, last 6 months">
-<img src="img/months.svg" width="100%" alt="Contributions per month, last 12 months">
-<img src="img/terminal.svg" width="100%" alt="whoami, stack, live git log, and SHA256 randomart">
+<sub><a href="https://github.com/sagarhutagi?tab=overview" target="_blank" rel="noopener noreferrer">More activity →</a></sub>
 
-<a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer"><img src="img/banner.svg" width="100%" alt="PES University Bangalore — Open to full-stack, AI & ML, and creative tech collaborations"></a>
+</td>
+<td valign="top" width="48%">
 
-<p align="center"><sub>numbers redrawn every night by a GitHub Action · <a href="https://sagarhutagi.tech/" target="_blank" rel="noopener noreferrer">sagarhutagi.tech</a></sub></p>
+### Writing
+<p><a href="https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26" target="_blank" rel="noopener noreferrer">My first FOSS event: IndiaFOSS &#x27;26</a> <sub>· Oct 2, 2026</sub></p>
+
+<sub><a href="https://sagarhutagi.tech/writing" target="_blank" rel="noopener noreferrer">More on sagarhutagi.tech →</a></sub>
+
+### Focus
+<pre>systems  Rust · Linux · C++
+web      TypeScript · React · WASM
+ai       Python · PyTorch · Local LLMs</pre>
+
+</td>
+</tr>
+</table>
+
+<p align="center"><sub>CS (AI &amp; ML) @ PES University, Bengaluru · updated nightly by GitHub Actions</sub></p>
