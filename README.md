@@ -16,10 +16,10 @@
 
 ### Recent PRs
 
+- [typst/typst](https://github.com/typst/typst/pull/9195) — Avoid invalidating single-region table cell caches on later backlog… `open`
 - [uutils/coreutils](https://github.com/uutils/coreutils/pull/17672) — sync: continue syncing remaining operands after an error `open`
 - [is-a-dev/register](https://github.com/is-a-dev/register/pull/49866) — Add Vercel verification for sagarhutagi.is-a.dev `merged`
 - [captive-bypass](https://github.com/achar-pranav/captive-bypass/pull/17) — 3 Hrs → 30 Mins `merged`
-- [embrione-pes](https://github.com/The-Embrione-Website/embrione-pes/pull/23) — Redesigned FAQ's, Event Location and Footer Components `merged`
 
 [More activity →](https://github.com/sagarhutagi?tab=overview)
 
